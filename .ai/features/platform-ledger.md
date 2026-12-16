@@ -69,6 +69,8 @@ Configuration (`Ledger:Monitoring`, all optional, ids and URLs only, never keys)
 | `Services[]` (`Key`, `Name`, `Description`, `Url`, `RoleName`, `Enabled`) | Health URL and App Insights role per service; a built-in key changes that built-in, `Enabled=false` hides it | - |
 | `PortalBaseUrl`, `CacheSeconds`, `TimeoutSeconds` | Links, cache, timeouts | - |
 
+`src/GovUK.Dfe.FlexForms.Api/appsettings.json` holds the section with every id and URL blank (**Verified**, 2026-12-16): `ApplicationInsights` entries for flexforms-api, flexforms-web, flexforms-prism and file-scanner, and `Services` entries for web, file-scanner and clamav. Blank entries are skipped, so the committed file shows every Azure source as "not set up". Each environment fills the values through its container app settings, by index, for example `Ledger__Monitoring__ServiceBus__FullyQualifiedNamespace`, `Ledger__Monitoring__ApplicationInsights__0__ResourceId`, `Ledger__Monitoring__Services__1__Url` (file-scanner). Keep the array order in `appsettings.json` stable, because those names depend on it. No value in this section is a secret; never put a function key or SAS token in a health URL (use an anonymous health endpoint instead).
+
 Prism's health URL defaults to `Prism:ControlApi:BaseUrl` + `api/health` (anonymous, flexforms-prism `HealthApi`). The tenant export block needs `Prism:ControlApi` as the tenant admin page does.
 
 ## 5. Checks (`LedgerAssessment.Checks`)
